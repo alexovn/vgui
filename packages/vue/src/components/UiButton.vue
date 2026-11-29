@@ -1,32 +1,55 @@
 <script setup lang="ts">
-import type { AnchorHTMLAttributes } from 'vue'
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import { computed } from 'vue'
 
-defineProps<{
-  type?: 'button' | 'submit' | 'reset'
-  href?: string
-  target?: AnchorHTMLAttributes['target']
+type UiButtonProps = {
+  asChild?: PrimitiveProps['asChild']
   square?: boolean
-  disabled?: boolean
-}>()
+} & (
+  | {
+    to?: never
+    target?: never
+    type?: 'button' | 'submit' | 'reset'
+    disabled?: boolean
+  }
+  | {
+    to: string
+    target?: string
+    type?: never
+    disabled?: never
+  }
+)
+
+const props = defineProps<UiButtonProps>() as Readonly<UiButtonProps>
+
+const computedProps = computed(() => {
+  if (props.to !== undefined) {
+    return {
+      as: 'a',
+      asChild: props.asChild,
+      square: props.square,
+      href: props.to,
+      target: props.target,
+    }
+  }
+
+  return {
+    as: 'button',
+    asChild: props.asChild,
+    square: props.square,
+    type: props.type ?? 'button',
+    disabled: props.disabled,
+  }
+})
 </script>
 
 <template>
-  <button
-    v-if="!href"
+  <Primitive
     class="vgui-button"
     :class="{ 'vgui-button--square': square }"
-    :type="type ?? 'button'"
-    :disabled="disabled"
+    v-bind="computedProps"
   >
     <slot />
-  </button>
-  <a
-    v-else
-    :href
-    :target
-    class="vgui-button"
-    :class="{ 'vgui-button--square': square }"
-  >
-    <slot />
-  </a>
+  </Primitive>
 </template>
