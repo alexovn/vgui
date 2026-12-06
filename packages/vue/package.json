@@ -1,7 +1,7 @@
 {
   "name": "@alexovn/vgui-vue",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
   "description": "A Vue component library built on VGUI and Reka UI",
   "author": "Nikita Aleksov (https://github.com/alexovn/)",
