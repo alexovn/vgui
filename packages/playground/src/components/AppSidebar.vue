@@ -49,7 +49,7 @@ const menu = [
 
         <div class="mt-2 justify-self-start">
           <UiButton
-            href="https://github.com/alexovn/vgui"
+            to="https://github.com/alexovn/vgui"
             target="_blank"
             square
             aria-label="Github link"
