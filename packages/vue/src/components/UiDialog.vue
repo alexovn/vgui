@@ -14,7 +14,6 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useTheme } from '../theme'
 import UiButton from './UiButton.vue'
 
 const props = defineProps<DialogRootProps & { title: string, description: string }>()
@@ -26,7 +25,6 @@ const forwarded = useForwardPropsEmits(
   }),
   emit,
 )
-const theme = useTheme()
 </script>
 
 <template>
@@ -41,10 +39,7 @@ const theme = useTheme()
     <DialogPortal>
       <DialogOverlay class="vgui-overlay" />
 
-      <DialogContent
-        class="vgui-dialog"
-        v-bind="{ 'data-vgui-theme': theme }"
-      >
+      <DialogContent class="vgui-dialog">
         <DialogTitle class="vgui-dialog-title">
           {{ title }}
         </DialogTitle>

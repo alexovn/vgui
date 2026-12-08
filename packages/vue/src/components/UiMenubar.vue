@@ -2,12 +2,10 @@
 import type { UiMenu, UiMenuItem } from '../types/menu'
 
 import { MenubarContent, MenubarMenu, MenubarPortal, MenubarRoot, MenubarTrigger } from 'reka-ui'
-import { useTheme } from '../theme'
 import MenuItems from './MenuItems.vue'
 
 defineProps<{ items: UiMenu[], label?: string }>()
 const emit = defineEmits<{ select: [item: UiMenuItem] }>()
-const theme = useTheme()
 </script>
 
 <template>
@@ -27,10 +25,7 @@ const theme = useTheme()
         {{ menu.label }}
       </MenubarTrigger>
       <MenubarPortal>
-        <MenubarContent
-          class="vgui-popup"
-          v-bind="{ 'data-vgui-theme': theme }"
-        >
+        <MenubarContent class="vgui-popup">
           <MenuItems
             kind="Menubar"
             :items="menu.items"

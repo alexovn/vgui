@@ -15,7 +15,6 @@ import {
 } from 'reka-ui'
 
 import { computed, useAttrs } from 'vue'
-import { useTheme } from '../theme'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<
@@ -35,7 +34,6 @@ const rootProps = useForwardProps(
   }),
 )
 const attrs = useAttrs()
-const theme = useTheme()
 </script>
 
 <template>
@@ -69,7 +67,6 @@ const theme = useTheme()
     <SelectPortal>
       <SelectContent
         class="vgui-popup vgui-select-popup"
-        v-bind="{ 'data-vgui-theme': theme }"
         position="popper"
         :side-offset="1"
       >

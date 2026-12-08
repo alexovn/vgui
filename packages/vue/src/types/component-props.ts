@@ -18,7 +18,6 @@ import type UiSlider from '../components/UiSlider.vue'
 import type UiTable from '../components/UiTable.vue'
 import type UiTabs from '../components/UiTabs.vue'
 import type UiTextarea from '../components/UiTextarea.vue'
-import type UiThemeProvider from '../components/UiThemeProvider.vue'
 import type UiTooltip from '../components/UiTooltip.vue'
 import type UiTree from '../components/UiTree.vue'
 
@@ -43,6 +42,5 @@ export type UiSliderProps = InstanceType<typeof UiSlider>['$props']
 export type UiTableProps = InstanceType<typeof UiTable>['$props']
 export type UiTabsProps = InstanceType<typeof UiTabs>['$props']
 export type UiTextareaProps = InstanceType<typeof UiTextarea>['$props']
-export type UiThemeProviderProps = InstanceType<typeof UiThemeProvider>['$props']
 export type UiTooltipProps = InstanceType<typeof UiTooltip>['$props']
 export type UiTreeProps = InstanceType<typeof UiTree>['$props']

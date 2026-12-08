@@ -13,7 +13,6 @@ const theme = ref<UiTheme>('olive')
 const name = ref('Gordon Freeman')
 const selection = ref('internet')
 
-// The page background and scrollbar share the selected theme tokens.
 watch(theme, (value) => {
   document.documentElement.dataset.vguiTheme = value
 }, { immediate: true })

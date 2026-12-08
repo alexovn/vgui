@@ -22,7 +22,6 @@ import {
 } from 'reka-ui'
 
 import { computed } from 'vue'
-import { useTheme } from '../theme'
 
 const props = defineProps<{
   kind: 'DropdownMenu' | 'ContextMenu' | 'Menubar'
@@ -56,7 +55,6 @@ const menuParts = {
   },
 }
 const parts = computed(() => menuParts[props.kind])
-const theme = useTheme()
 </script>
 
 <template>
@@ -88,7 +86,6 @@ const theme = useTheme()
         <component
           :is="parts.SubContent"
           class="vgui-popup"
-          v-bind="{ 'data-vgui-theme': theme }"
           :side-offset="2"
         >
           <MenuItems
