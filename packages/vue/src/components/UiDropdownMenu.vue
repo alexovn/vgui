@@ -10,7 +10,6 @@ import {
 } from 'reka-ui'
 
 import { computed } from 'vue'
-import { useTheme } from '../theme'
 import MenuItems from './MenuItems.vue'
 
 const props = defineProps<DropdownMenuRootProps & { items: UiMenuItem[], disabled?: boolean }>()
@@ -21,7 +20,6 @@ const rootProps = useForwardProps(
     return root
   }),
 )
-const theme = useTheme()
 </script>
 
 <template>
@@ -36,10 +34,7 @@ const theme = useTheme()
       <slot name="trigger" />
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
-      <DropdownMenuContent
-        class="vgui-popup"
-        v-bind="{ 'data-vgui-theme': theme }"
-      >
+      <DropdownMenuContent class="vgui-popup">
         <MenuItems
           kind="DropdownMenu"
           :items="items"

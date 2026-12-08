@@ -20,7 +20,6 @@ export { default as UiSlider } from './components/UiSlider.vue'
 export { default as UiTable } from './components/UiTable.vue'
 export { default as UiTabs } from './components/UiTabs.vue'
 export { default as UiTextarea } from './components/UiTextarea.vue'
-export { default as UiThemeProvider } from './components/UiThemeProvider.vue'
 export { default as UiTooltip } from './components/UiTooltip.vue'
 export { default as UiTree } from './components/UiTree.vue'
 
