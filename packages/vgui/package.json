@@ -1,7 +1,7 @@
 {
   "name": "@alexovn/vgui",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "VGUI-inspired CSS controls, fonts, and themes",
   "author": "Nikita Aleksov (https://github.com/alexovn/)",
   "license": "MIT AND LGPL-2.1-or-later",
