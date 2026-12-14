@@ -16,8 +16,7 @@ The table lists the main props and bindings. Each component exports a correspond
 
 | Component | Props and bindings | Slots and events |
 | --- | --- | --- |
-| `UiThemeProvider` | Optional `theme` (`olive` by default or `slate`) | Default slot |
-| `UiButton` | `type` (`button` by default), `disabled` for buttons, `href` and `target` for links, `square` | Default slot, native click |
+| `UiButton` | `type` (`button` by default) and `disabled` for buttons, `to` and optional `target` for links, `square`, `asChild` | Default slot, native click |
 | `UiLabel` | Optional `for` | Default slot |
 | `UiFormField` | Required `label`, optional `group` | Default slot |
 | `UiPanel` | Optional `title` | Default slot |
@@ -44,15 +43,28 @@ The table lists the main props and bindings. Each component exports a correspond
 
 Use `UiFormField` with one labelable control. For composite controls, pass `group` and provide an accessible name on the control itself. Use a single focusable element in dialog, menu, and tooltip trigger slots.
 
-`UiThemeProvider` passes its theme to teleported overlays. Without a provider, overlays use the document theme, which defaults to olive. Set app-wide fonts on `body` and theme token overrides on `[data-vgui-theme]` to reach overlays.
+`UiButton` renders an anchor when you pass `to`, which becomes the anchor's `href`. Use `as-child` with one child element or component to render that child with the button's styling and forwarded attributes.
+
+On `UiTooltip`, attributes such as `id`, `class`, and `aria-label`, as well as listeners such as `@click`, apply to the element in the trigger slot.
+
+## Theming
+
+Set `data-vgui-theme="olive"` or `data-vgui-theme="slate"` on `<html>`. By default, dialogs, select popups, menus, and tooltips teleport to `body` and inherit the document theme through CSS. Put app-wide typography on `body` and shared theme token overrides on `<html>` so overlays inherit those styles too.
+
+## Migrating from the previous API
+
+- Remove `UiThemeProvider` and its import. Move its `theme` value to `data-vgui-theme` on `<html>`. For a theme switcher, update `document.documentElement.dataset.vguiTheme`. A theme attribute on an inner container still applies to controls inside that container. Its teleported overlays inherit the document theme.
+- Change `UiButton` links from `<UiButton href="/settings">` to `<UiButton to="/settings">`.
 
 ## Examples
 
 ### Themed form fields
 
+Set `data-vgui-theme="olive"` on `<html>` in your app's HTML entry point.
+
 ```vue
 <script setup lang="ts">
-import { UiFormField, UiInput, UiSelect, UiThemeProvider } from '@alexovn/vgui-vue'
+import { UiFormField, UiInput, UiSelect } from '@alexovn/vgui-vue'
 import { ref } from 'vue'
 import '@alexovn/vgui'
 
@@ -65,24 +77,22 @@ const sources = [
 </script>
 
 <template>
-  <UiThemeProvider theme="olive">
-    <UiFormField label="Player name">
-      <UiInput
-        v-model="name"
-        name="player"
-      />
-    </UiFormField>
-    <UiFormField
+  <UiFormField label="Player name">
+    <UiInput
+      v-model="name"
+      name="player"
+    />
+  </UiFormField>
+  <UiFormField
+    label="Server source"
+    group
+  >
+    <UiSelect
+      v-model="source"
+      :options="sources"
       label="Server source"
-      group
-    >
-      <UiSelect
-        v-model="source"
-        :options="sources"
-        label="Server source"
-      />
-    </UiFormField>
-  </UiThemeProvider>
+    />
+  </UiFormField>
 </template>
 ```
 

@@ -24,9 +24,11 @@ npm install @alexovn/vgui-vue @alexovn/vgui
 
 ## Usage Example
 
+Set `data-vgui-theme="olive"` on the `<html>` element in your app's HTML entry point. Use `slate` for the slate palette. Setting the theme on `<html>` applies it to inline controls and teleported overlays.
+
 ```vue
 <script setup lang="ts">
-import { UiSelect, UiThemeProvider } from '@alexovn/vgui-vue'
+import { UiSelect } from '@alexovn/vgui-vue'
 import { ref } from 'vue'
 import '@alexovn/vgui'
 
@@ -38,19 +40,21 @@ const options = [
 </script>
 
 <template>
-  <UiThemeProvider theme="olive">
-    <UiSelect
-      v-model="value"
-      :options="options"
-      label="Server source"
-    />
-  </UiThemeProvider>
+  <UiSelect
+    v-model="value"
+    :options="options"
+    label="Server source"
+  />
 </template>
 ```
+
+See the [Vue package README](packages/vue/README.md) for the component API and migration guidance.
 
 ## Development
 
 Use Node `^22.22.2 || >=24.15.0` and pnpm `12.21.0`. Run `pnpm install` and `pnpm dev` to open the playground.
+
+GitHub Actions manages release pull requests for `@alexovn/vgui` and `@alexovn/vgui-vue`. Merging a release pull request triggers the release job. A workflow dispatch on a `v*` tag packs and publishes the packages through the `npm` environment. See the [release workflow](.github/workflows/release.yml).
 
 ## Sources
 
